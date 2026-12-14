@@ -65,7 +65,7 @@ export default function DashboardPage() {
   const recentTrips = trips.slice(0, 3);
 
   return (
-    <PageLayout title="Dashboard" subtitle="Your travel at a glance.">
+    <PageLayout title="Dashboard" subtitle="Your travel at a glance." globeBackground>
       {status === "loading" && <LoadingState message="Crunching your travel numbers…" />}
 
       {status === "error" && (
