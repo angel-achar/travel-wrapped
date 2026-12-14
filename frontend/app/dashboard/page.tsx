@@ -6,6 +6,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import ContinentBarChart from "@/components/common/ContinentBarChart";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/StatusViews";
 import StatTile from "@/components/dashboard/StatTile";
+import CopyWorkspaceLink from "@/components/dashboard/CopyWorkspaceLink";
 import { clearWorkspace, errorMessage, getStats, getTrips, type Stats, type Trip } from "@/lib/api";
 import { getWorkspaceId } from "@/lib/workspace";
 
@@ -148,17 +149,21 @@ export default function DashboardPage() {
             <p>
               Your data is saved in a private workspace for this browser
               (<code className="rounded bg-purple-100 px-1.5 py-0.5">{workspaceId.slice(0, 8)}</code>).
-              Other visitors can&apos;t see it.
+              To use it on another device, copy your workspace link and open it there. Keep the link
+              to yourself, since anyone who has it can see and edit your trips.
             </p>
-            <div>
-              <button
-                type="button"
-                onClick={handleClear}
-                className="rounded-full border border-red-200 bg-white px-4 py-2 font-semibold text-red-600 transition hover:bg-red-50"
-              >
-                Clear my data
-              </button>
-              {clearError && <p role="alert" className="mt-2 text-red-600">{clearError}</p>}
+            <div className="flex flex-wrap items-start gap-3">
+              {workspaceId && <CopyWorkspaceLink workspaceId={workspaceId} />}
+              <div>
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="rounded-full border border-red-200 bg-white px-4 py-2 font-semibold text-red-600 transition hover:bg-red-50"
+                >
+                  Clear my data
+                </button>
+                {clearError && <p role="alert" className="mt-2 text-red-600">{clearError}</p>}
+              </div>
             </div>
           </section>
         </div>
